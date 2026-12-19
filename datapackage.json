@@ -1,7 +1,7 @@
 {
   "name": "logistics-performance-index",
   "title": "Logistics Performance Index by country",
-  "description": "How easily goods move through each country's ports, customs and transport, scored 1 to 5 by the World Bank's Logistics Performance Index for about 160 countries, 2007-2023. Singapore led in 2023 at 4.3; Afghanistan and Libya scored 1.9.",
+  "description": "Singapore led the World Bank's Logistics Performance Index in 2023 at 4.3 out of 5; Afghanistan and Libya scored 1.9, and high-income countries averaged 3.5 against 2.4 for low-income ones. How easily goods move through each country's ports, customs and transport, scored 1 to 5 for about 160 countries, 2007-2023.",
   "keywords": [
     "logistics performance index",
     "lpi by country",
