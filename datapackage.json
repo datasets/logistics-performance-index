@@ -1,0 +1,234 @@
+{
+  "name": "logistics-performance-index",
+  "title": "Logistics Performance Index by country",
+  "description": "How easily goods move through each country's ports, customs and transport, scored 1 to 5 by the World Bank's Logistics Performance Index for about 160 countries, 2007-2023. Singapore led in 2023 at 4.3; Afghanistan and Libya scored 1.9.",
+  "keywords": [
+    "logistics performance index",
+    "lpi by country",
+    "world bank lpi",
+    "trade logistics",
+    "customs efficiency",
+    "supply chain performance"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0. Source: World Bank, Logistics Performance Index (Data360).",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "World Bank Data360, Logistics Performance Index (WB_LPI)",
+      "path": "https://data360.worldbank.org/en/dataset/WB_LPI"
+    },
+    {
+      "title": "World Bank, Logistics Performance Index",
+      "path": "https://lpi.worldbank.org/"
+    },
+    {
+      "title": "World Bank country API (names, regions, income groups)",
+      "path": "https://api.worldbank.org/v2/country?format=json&per_page=400"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-19"
+  },
+  "status": "enriched",
+  "resources": [
+    {
+      "path": "data/logistics-performance-index.csv",
+      "name": "lpi",
+      "title": "Logistics Performance Index scores by country and edition, 2007-2023",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "iso3",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "LPI edition: 2007, 2010, 2012, 2014, 2016, 2018 or 2023."
+          },
+          {
+            "name": "iso3",
+            "type": "string",
+            "description": "ISO 3166-1 alpha-3 code (YUG: Serbia and Montenegro, 2007)."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or economy name as the World Bank writes it."
+          },
+          {
+            "name": "region",
+            "type": "string",
+            "description": "World Bank region (today's classification)."
+          },
+          {
+            "name": "income_group",
+            "type": "string",
+            "description": "World Bank income group (today's classification; empty for Serbia and Montenegro)."
+          },
+          {
+            "name": "lpi_score",
+            "type": "number",
+            "description": "Overall LPI score from 1 (low) to 5 (high)."
+          },
+          {
+            "name": "lpi_rank",
+            "type": "integer",
+            "description": "Rank among the countries in that edition (1 = best; tied scores share a rank)."
+          },
+          {
+            "name": "lpi_score_lower",
+            "type": "number",
+            "description": "Lower bound of the overall score's 80% confidence interval (2010-2018)."
+          },
+          {
+            "name": "lpi_score_upper",
+            "type": "number",
+            "description": "Upper bound of that interval (2010-2018)."
+          },
+          {
+            "name": "customs",
+            "type": "number",
+            "description": "Efficiency of customs and border clearance, score from 1 (low) to 5 (high)."
+          },
+          {
+            "name": "infrastructure",
+            "type": "number",
+            "description": "Quality of trade and transport infrastructure, score from 1 (low) to 5 (high)."
+          },
+          {
+            "name": "international_shipments",
+            "type": "number",
+            "description": "Ease of arranging competitively priced shipments, score from 1 (low) to 5 (high)."
+          },
+          {
+            "name": "logistics_competence",
+            "type": "number",
+            "description": "Competence and quality of logistics services, score from 1 (low) to 5 (high)."
+          },
+          {
+            "name": "tracking_tracing",
+            "type": "number",
+            "description": "Ability to track and trace consignments, score from 1 (low) to 5 (high)."
+          },
+          {
+            "name": "timeliness",
+            "type": "number",
+            "description": "How often shipments reach consignees on time, score from 1 (low) to 5 (high)."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "income",
+      "title": "High-income countries scored 3.5 out of 5 on logistics in 2023; low-income countries 2.4",
+      "description": "Average overall Logistics Performance Index score by World Bank income group, 2023 edition (139 countries; income groups as classified today).",
+      "resources": [
+        "lpi"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 240,
+        "transform": [
+          {
+            "filter": "toNumber(datum.year) === 2023"
+          },
+          {
+            "calculate": "toNumber(datum.lpi_score)",
+            "as": "s"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "mean",
+                "field": "s",
+                "as": "avg"
+              },
+              {
+                "op": "count",
+                "as": "n"
+              }
+            ],
+            "groupby": [
+              "income_group"
+            ]
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "color": "#111827",
+              "clip": true
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 4
+            },
+            "encoding": {
+              "text": {
+                "field": "avg",
+                "type": "quantitative",
+                "format": ".1f"
+              }
+            }
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "income_group",
+            "type": "nominal",
+            "title": null,
+            "sort": [
+              "High income",
+              "Upper middle income",
+              "Lower middle income",
+              "Low income"
+            ]
+          },
+          "x": {
+            "field": "avg",
+            "type": "quantitative",
+            "title": "Average LPI score (1 = low, 5 = high)",
+            "scale": {
+              "domain": [
+                1,
+                5
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "income_group",
+              "title": "Income group"
+            },
+            {
+              "field": "avg",
+              "title": "Average score",
+              "format": ".2f"
+            },
+            {
+              "field": "n",
+              "title": "Countries"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
